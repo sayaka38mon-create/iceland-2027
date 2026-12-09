@@ -373,7 +373,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 :root{padding-bottom:0}
 section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
 </style>
-<style id="gh-only">a[href*="claude.ai/artifact"]{display:none!important}.gh-band{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;background:#15233B;color:#DCE6F5;font:500 12.5px "Zen Kaku Gothic New",-apple-system,sans-serif;text-align:center}.gh-band a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style></head>
+</head>
 <body>
 <div class="pbar" role="tablist" aria-label="誰のページを見るか"><span class="pbar-logo">gear list</span><div class="pswitch"><button role="tab" aria-selected="true" data-person="sayaka"><span class="av av-s" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>さやか</button><button role="tab" aria-selected="false" data-person="asahi"><span class="av av-a" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>あさひ</button></div></div>
 <header class="hero" id="top">
@@ -473,14 +473,14 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   var C={skin:'#F1D9C4',hair:'#2B2420',white:'#F4F6F8',cream:'#EFE8DA',fur:'#E9E4DE',blue:'#3F78C2',navy:'#22344F',
     slate:'#4E6A86',char:'#3A3D42',beige:'#E2D7C3',inarem:'#3F72B8',nboot:'#2B3E63',dark:'#2A2F38',brown:'#7A5536',moz:'#F2F2EE',red:'#C9553A'};
   var ST={have:'#5E9C86',buy:'#2F6DB5',decide:'#8C7CC9',check:'#8A97A8'};
-  function dash(st){return st&&st!=='have'?' stroke="'+ST[st]+'" stroke-width="1.3" stroke-dasharray="3 2.5"':' stroke="#00000022" stroke-width="1"';}
+  function dash(st){return st&&st!=='have'?' stroke="'+ST[st]+'" stroke-opacity=".45" stroke-width="1.1" stroke-dasharray="3 2.5"':' stroke="#00000022" stroke-width="1"';}
   function fill(c,st){return (st&&st!=='have')?'fill="'+c+'" fill-opacity="0"':'fill="'+c+'"';}
   function fig(o){
     var s='<svg viewBox="0 0 160 300" role="img" aria-label="'+o.alt+'">';
     // 地面
     s+='<ellipse cx="80" cy="284" rx="46" ry="6" fill="#00000014"/>';
     // フードのファー（後ろ）
-    if(o.coat&&o.coat.fur){s+='<ellipse cx="80" cy="52" rx="30" ry="30" fill="'+C.fur+'" fill-opacity="'+(o.coat.st==='have'?'1':'0')+'"/>';}
+    if(o.coat&&o.coat.fur){s+='<ellipse cx="80" cy="52" rx="30" ry="30" fill="'+(o.coat.furc||C.fur)+'" fill-opacity="'+(o.coat.st==='have'?'1':'0')+'"/>';}
     // 脚
     var pc=o.pants.c;
     s+='<path d="M60 168 L58 256 L76 256 L80 180 L84 256 L102 256 L100 168 Z" '+fill(pc,o.pants.st)+dash(o.pants.st)+'/>';
@@ -491,7 +491,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
     else if(b.type==='snow'){s+='<path d="M54 240 h24 v30 h-28 a4 4 0 0 1 -4 -4 v-6 h8 z M82 240 h24 v20 h8 v6 a4 4 0 0 1 -4 4 h-28 z" '+fill(b.c,b.st)+dash(b.st)+'/>';}
     else{s+='<path d="M56 248 h22 v22 h-28 a4 4 0 0 1 -4 -4 v-4 h10 z M82 248 h22 v14 h10 v4 a4 4 0 0 1 -4 4 h-28 z" '+fill(b.c,b.st)+dash(b.st)+'/>';
       if(b.st==='have'||!b.st){s+='<path d="M64 254 h10 M64 259 h10 M88 254 h10 M88 259 h10" stroke="#E8D9C4" stroke-width="1.6"/>';}}
-    if(o.spike){s+='<path d="M48 272 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 M84 272 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4" fill="none" stroke="'+(o.spike==='have'?'#555':ST[o.spike])+'" stroke-width="2"'+(o.spike!=='have'?' stroke-dasharray="3 2"':'')+'/>';}
+    if(o.spike){s+='<path d="M48 272 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 M84 272 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4" fill="none" stroke="'+(o.spike==='have'?'#555':ST[o.spike])+'" stroke-width="2"'+(o.spike!=='have'?' stroke-opacity=".45" stroke-dasharray="3 2"':'')+'/>';}
     // 手持ちの中に着るもの（今の姿）
     if(o.inner){var ic=o.inner.c;
       s+='<path d="M57 82 Q80 74 103 82 L106 166 Q80 172 54 166 Z" fill="'+ic+'" stroke="#00000022"/>';
@@ -527,7 +527,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
     if(h&&h.st){s+='<path d="M60 48 Q60 26 80 26 Q100 26 100 48 Z" '+fill(h.c,h.st)+dash(h.st)+'/>';
       s+='<path d="M60 46 Q58 60 62 66 L68 62 Q66 54 66 46 Z M100 46 Q102 60 98 66 L92 62 Q94 54 94 46 Z" '+fill(h.c,h.st)+dash(h.st)+'/>';
       if(h.st==='have'||!h.st){s+='<path d="M61 44 H99" stroke="#00000022" stroke-width="3"/>';}
-      if(h.st!=='have'){s+='<text x="80" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="'+ST[h.st]+'">?</text>';}}
+      if(h.st!=='have'){s+='<text x="80" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="'+ST[h.st]+'" fill-opacity=".6">?</text>';}}
     s+='</svg>';
     return s;
   }
@@ -535,69 +535,69 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   var D={
    sayaka:{
     town:{
-     now:{alt:'さやかの街歩き、今の手持ち',inner:{c:'#D9DEE6'},hat:{c:C.white,st:'buy'},neck:{type:'fur',st:'have'},coat:{c:C.white,st:'decide',len:'mid',puffer:1,belt:1,fur:1,cuff:1},gloves:{c:C.blue,st:'buy'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
-      list:[['have','ユニクロのフリース＋インナーダウン（今はこれが一番外）'],['have','ファーのマフラー'],['decide','ダウンコート（SNIDEL か FRAY I.D）'],['buy','耳まで暖かい帽子'],['buy','ミトン'],['have','MOZ スノーブーツ']]},
-     ideal:{alt:'さやかの街歩き、理想',hat:{c:C.white,st:'have'},neck:{type:'fur',st:'have'},coat:{c:C.white,st:'have',len:'mid',puffer:1,belt:1,fur:1,cuff:1},gloves:{c:C.blue,st:'have'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
-      list:[['buy','白い帽子（シャギー）'],['have','ファーのマフラー'],['decide','白いダウンコート'],['buy','ブルーのミトン'],['have','暗い色のパンツ'],['buy','裏起毛タイツ'],['have','MOZ スノーブーツ']]},
-     gap:'<b>足りないのは</b> 帽子・ミトン・コートの3つ。白いコートと白い帽子に、ミトンだけブルーを入れると、雪の中の写真が映えます。'},
+     now:{alt:'さやかの街歩き、今の手持ち',inner:{c:'#D9DEE6'},hat:{c:C.white,st:'buy'},neck:{type:'fur',st:'have'},coat:{c:C.cream,st:'have',len:'mid',puffer:1,fur:1,furc:'#BFAF9C'},gloves:{c:C.blue,st:'buy'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
+      list:[['have','ダウンハーフコート（レンタル・アイボリー・ファーのフード）'],['have','ファーのマフラー'],['have','ユニクロのフリース（中に）'],['buy','耳まで暖かい帽子'],['buy','ミトン'],['have','MOZ スノーブーツ']]},
+     ideal:{alt:'さやかの街歩き、理想',hat:{c:C.white,st:'have'},neck:{type:'fur',st:'have'},coat:{c:C.cream,st:'have',len:'mid',puffer:1,fur:1,furc:'#BFAF9C'},gloves:{c:C.blue,st:'have'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
+      list:[['buy','白い帽子（シャギー）'],['have','ファーのマフラー'],['have','アイボリーのダウンハーフコート（レンタル）'],['buy','ブルーのミトン'],['have','暗い色のパンツ'],['buy','裏起毛タイツ'],['have','MOZ スノーブーツ']]},
+     gap:'<b>コートはレンタルのアイボリーに決定。</b>足りないのは帽子とミトンだけ。白い帽子に、ミトンだけブルーを入れると、雪の中の写真が映えます。フードにファーがあるので、マフラーは薄手でも大丈夫。'},
     nature:{
      now:{alt:'さやかの自然の日、今の手持ち',hat:{c:C.white,st:'buy'},neck:null,coat:{c:C.inarem,st:'have',len:'short'},gloves:{c:C.blue,st:'buy'},pants:{c:C.navy,st:'have'},boots:{type:'hiking',c:C.nboot,st:'have'},spike:'buy',
       list:[['have','イナレム レインジャケット'],['have','イナレム レインパンツ'],['have','登山靴'],['buy','帽子・ミトン'],['buy','チェーンスパイク'],['buy','中のジオライン']]},
      ideal:{alt:'さやかの自然の日、理想',hat:{c:C.white,st:'have'},neck:{type:'gaiter',c:C.navy,st:'have'},coat:{c:C.inarem,st:'have',len:'short'},gloves:{c:C.blue,st:'have'},pants:{c:C.navy,st:'have'},boots:{type:'hiking',c:C.nboot,st:'have'},spike:'have',
       list:[['buy','白い帽子（シャギー）'],['buy','薄手ネックウォーマー（あれば）'],['have','イナレム上下'],['buy','中のジオライン'],['have','フリース＋インナーダウン'],['buy','ミトン'],['have','登山靴'],['buy','チェーンスパイク']]},
-     gap:'<b>足りないのは</b> 帽子・ミトン・チェーンスパイク・ジオライン。外側の防水はイナレム（ブルー）で完成しています。'},
+     gap:'<b>足りないのは</b> 帽子・ミトン・チェーンスパイク・ジオライン。外側の防水はイナレム（ブルー）で完成しています。アイボリーのレンタルコートは、泥や洞窟の水で汚れやすいので、氷河と洞窟の日は着ていかないのが安心。'},
     aurora:{
-     now:{alt:'さやかのオーロラ待ち、今の手持ち',inner:{c:'#D9DEE6'},hat:{c:C.white,st:'buy'},neck:{type:'fur',st:'have'},coat:{c:C.white,st:'decide',len:'mid',puffer:1,belt:1,fur:1,cuff:1},gloves:{c:C.blue,st:'buy'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
-      list:[['have','ヒートテック2枚＋フリース＋インナーダウン（今はこれが一番外）'],['decide','ダウンコート'],['buy','帽子・ミトン'],['have','MOZ＋発熱ソックス'],['buy','ウール厚手靴下']]},
-     ideal:{alt:'さやかのオーロラ待ち、理想',hat:{c:C.white,st:'have'},neck:{type:'fur',st:'have'},coat:{c:C.white,st:'have',len:'mid',puffer:1,belt:1,fur:1,cuff:1},gloves:{c:C.blue,st:'have'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
-      list:[['buy','白い帽子（シャギー）'],['have','ファーのマフラー'],['decide','ダウンコート'],['have','中にヒートテック2枚＋フリース'],['buy','ミトン'],['have','MOZ＋発熱ソックス＋カイロ'],['buy','ウール厚手靴下']]},
-     gap:'<b>足元がいちばん冷える</b>ので、靴下の重ね方が決め手。あとは街歩きと同じく、帽子・ミトン・コート。'},
+     now:{alt:'さやかのオーロラ待ち、今の手持ち',inner:{c:'#D9DEE6'},hat:{c:C.white,st:'buy'},neck:{type:'fur',st:'have'},coat:{c:C.cream,st:'have',len:'mid',puffer:1,fur:1,furc:'#BFAF9C'},gloves:{c:C.blue,st:'buy'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
+      list:[['have','ヒートテック2枚＋フリース'],['have','レンタルのダウンハーフコート'],['buy','帽子・ミトン'],['have','MOZ＋発熱ソックス'],['buy','ウール厚手靴下']]},
+     ideal:{alt:'さやかのオーロラ待ち、理想',hat:{c:C.white,st:'have'},neck:{type:'fur',st:'have'},coat:{c:C.cream,st:'have',len:'mid',puffer:1,fur:1,furc:'#BFAF9C'},gloves:{c:C.blue,st:'have'},pants:{c:C.dark,st:'have'},boots:{type:'snow',c:C.moz,st:'have'},
+      list:[['buy','白い帽子（シャギー）'],['have','ファーのマフラー'],['have','レンタルのダウンハーフコート（フードもかぶる）'],['have','中にヒートテック2枚＋フリース'],['buy','ミトン'],['have','MOZ＋発熱ソックス＋カイロ'],['buy','ウール厚手靴下']]},
+     gap:'<b>足元がいちばん冷える</b>ので、靴下の重ね方が決め手。上はレンタルのダウン＋フードで十分。あとは帽子・ミトン。'},
     room:{
      now:{alt:'さやかの宿の中、今の手持ち',hat:null,neck:null,coat:{c:'#EFE8DA',st:'check',len:'short'},gloves:null,pants:{c:'#DCD6CC',st:'check'},boots:{type:'socks',c:'#C9DBEE',st:'have'},
-      list:[['check','ルームウェア（上下）'],['have','ユニクロのフリース（夜の羽織り）'],['have','発熱ソックス'],['have','水着・サンダル（ヴィラの温泉）'],['buy','薄手のニット帽（温泉で髪を冷やさない）']]},
+      list:[['check','ルームウェア（上下）'],['have','ユニクロのフリース（夜の羽織り）'],['have','発熱ソックス'],['have','水着・サンダル（ホテルのホットタブ）'],['buy','薄手のニット帽（温泉で髪を冷やさない）']]},
      ideal:{alt:'さやかの宿の中、理想',hat:null,neck:null,coat:{c:'#EFE8DA',st:'have',len:'short'},gloves:null,pants:{c:'#DCD6CC',st:'have'},boots:{type:'socks',c:'#C9DBEE',st:'have'},
       list:[['check','ゆったりしたルームウェア'],['have','フリース（寒い夜だけ）'],['have','発熱ソックス'],['have','水着・サンダル'],['buy','薄手のニット帽'],['have','保湿クリーム・シートマスク']]},
-     gap:'<b>部屋は床暖房で暖かく、むしろ乾燥がテーマ。</b>薄着で大丈夫です。ヴィラの温泉は、水着＋サンダル＋ニット帽＋大きめのタオルで。'}
+     gap:'<b>部屋は床暖房で暖かく、むしろ乾燥がテーマ。</b>薄着で大丈夫です。ホテルのホットタブは、水着＋サンダル＋ニット帽＋大きめのタオルで。'}
    },
    asahi:{
     town:{
-     now:{alt:'あさひの街歩き、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'check'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'check'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'check'},
-      list:[['have','RACAL イヤーフラップニット'],['have','ワークマン 防水防寒ジャケット（白）'],['have','キルトウォームパンツ'],['check','手袋・ネックウォーマー'],['check','防水の靴']]},
+     now:{alt:'あさひの街歩き、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'have'},
+      list:[['have','RACAL イヤーフラップニット'],['have','ワークマン 防水防寒ジャケット（白）'],['have','キルトウォームパンツ'],['have','手袋・ネックウォーマー'],['have','モンベルの登山靴']]},
      ideal:{alt:'あさひの街歩き、理想',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'have'},
-      list:[['have','ニット帽'],['check','ネックウォーマー'],['have','白いジャケット'],['check','手袋'],['have','キルトパンツ'],['check','足首まである防水の靴']]},
-     gap:'<b>上半身と頭はもう完成。</b>あとは手持ちの手袋・ネックウォーマー・靴を確認するだけ。'},
+      list:[['have','ニット帽'],['have','ネックウォーマー'],['have','白いジャケット'],['have','手袋'],['have','キルトパンツ＋メリノタイツ'],['have','モンベルの登山靴']]},
+     gap:'<b>街歩きはもう完成。</b>手持ちと買ったもので全部そろいました。'},
     nature:{
-     now:{alt:'あさひの自然の日、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'check'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'check'},pants:{c:C.beige,st:'have'},over:{c:C.navy,st:'buy'},boots:{type:'hiking',c:C.dark,st:'check'},spike:'check',
-      list:[['have','ジャケット・ニット帽'],['have','キルトパンツ（撥水）'],['buy','上からはく防水パンツ'],['check','足首まである防水の靴'],['check','チェーンスパイク・手袋']]},
+     now:{alt:'あさひの自然の日、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},over:{c:C.navy,st:'buy'},boots:{type:'hiking',c:C.dark,st:'have'},spike:'buy',
+      list:[['have','ジャケット・ニット帽'],['have','キルトパンツ（撥水）'],['buy','上からはく防水パンツ'],['have','モンベルの登山靴・手袋'],['buy','チェーンスパイク']]},
      ideal:{alt:'あさひの自然の日、理想',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},over:{c:C.navy,st:'have'},boots:{type:'hiking',c:C.dark,st:'have'},spike:'have',
-      list:[['have','ジャケット・ニット帽'],['check','中の肌着＋フリース'],['have','キルトパンツ'],['buy','防水パンツ'],['check','防水の靴'],['check','チェーンスパイク'],['check','手袋・ネックウォーマー']]},
-     gap:'<b>いちばん大事なのは防水パンツ。</b>滝のしぶきやみぞれで、撥水のキルトパンツだけだと濡れてきます。'},
+      list:[['have','ジャケット・ニット帽'],['have','メリノの肌着＋フリース'],['have','キルトパンツ＋メリノタイツ'],['buy','防水パンツ'],['have','モンベルの登山靴'],['buy','チェーンスパイク'],['have','手袋・ネックウォーマー']]},
+     gap:'<b>残りは防水パンツとチェーンスパイクの2つ。</b>滝のしぶきやみぞれで、撥水のキルトパンツだけだと濡れてきます。登山靴は防水なので、足元はOK。'},
     aurora:{
-     now:{alt:'あさひのオーロラ待ち、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'check'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'check'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'check'},
-      list:[['have','ジャケット・ニット帽'],['have','キルトパンツ（中わた入り）'],['check','手袋・ネックウォーマー'],['check','ウール厚手靴下・暖かい靴']]},
+     now:{alt:'あさひのオーロラ待ち、今の手持ち',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'have'},
+      list:[['have','ジャケット・ニット帽'],['have','キルトパンツ（中わた入り）'],['have','スキー用の手袋・ネックウォーマー'],['have','モンベルのウール靴下・登山靴']]},
      ideal:{alt:'あさひのオーロラ待ち、理想',hat:{c:C.char,st:'have'},neck:{type:'gaiter',c:C.char,st:'have'},coat:{c:C.white,st:'have',len:'short'},gloves:{c:C.char,st:'have'},pants:{c:C.beige,st:'have'},boots:{type:'hiking',c:C.dark,st:'have'},
-      list:[['have','ジャケット・ニット帽'],['check','中の肌着2枚＋フリース'],['have','キルトパンツ'],['check','手袋'],['check','暖かい靴＋ウール靴下']]},
-     gap:'<b>ジャケットが短めなので、腰と脚が冷えやすい。</b>キルトパンツの下にタイツをはくと安心です。'},
+      list:[['have','ジャケット・ニット帽'],['have','メリノの肌着＋フリース'],['have','メリノタイツ＋キルトパンツ'],['have','スキー用の手袋'],['have','登山靴＋ウール靴下']]},
+     gap:'<b>ジャケットが短めなので、腰と脚が冷えやすい。</b>買ったメリノウールのタイツをキルトパンツの下にはけば安心です。'},
     room:{
      now:{alt:'あさひの宿の中、今の手持ち',hat:null,neck:null,coat:{c:'#E4E9F2',st:'check',len:'short'},gloves:null,pants:{c:'#D3D9E3',st:'check'},boots:{type:'socks',c:'#C9DBEE',st:'check'},
-      list:[['check','ルームウェア（上下）'],['check','羽織るもの（フリースなど）'],['check','厚手の靴下'],['check','水着・サンダル（ヴィラの温泉）']]},
+      list:[['check','ルームウェア（上下）'],['check','羽織るもの（フリースなど）'],['check','厚手の靴下'],['check','水着・サンダル（ホテルのホットタブ）']]},
      ideal:{alt:'あさひの宿の中、理想',hat:null,neck:null,coat:{c:'#E4E9F2',st:'have',len:'short'},gloves:null,pants:{c:'#D3D9E3',st:'have'},boots:{type:'socks',c:'#C9DBEE',st:'have'},
       list:[['check','ゆったりしたルームウェア'],['check','羽織るもの'],['check','厚手の靴下'],['check','水着・サンダル'],['have','RACALのニット帽（温泉にも）']]},
-     gap:'<b>部屋は暖かいので薄着でOK。</b>ヴィラの温泉に入るときは、RACALのニット帽をかぶると髪が冷えません。'}
+     gap:'<b>部屋は暖かいので薄着でOK。</b>ホテルのホットタブに入るときは、RACALのニット帽をかぶると髪が冷えません。'}
    }
   };
 
   var L={
    sayaka:{
-    town:{top:['ヒートテック（タートル）','台湾のカーディガンかフリース','ダウンコート'],bottom:['裏起毛タイツ','パンツ'],feet:['ウール靴下','MOZ スノーブーツ'],neck:'ファーのマフラー＋帽子＋ミトン'},
-    nature:{top:['ジオライン','フリース','インナーダウン','イナレム ジャケット'],bottom:['レギンス','パンツ','イナレム レインパンツ'],feet:['ウール靴下','登山靴（ネイビー）','チェーンスパイク'],neck:'帽子＋薄手ネックウォーマー＋ミトン'},
-    aurora:{top:['ヒートテック','ヒートテック','フリース','（寒ければ）インナーダウン','ダウンコート'],bottom:['裏起毛タイツ','パンツ'],feet:['薄いウール靴下','発熱ソックス','MOZ＋つま先カイロ'],neck:'ファーのマフラー＋帽子＋ミトン＋カイロ'},
-    room:{top:['ルームウェアの上','（寒い夜だけ）フリース'],bottom:['ルームウェアの下'],feet:['発熱ソックスか厚手の靴下'],neck:'ヴィラの温泉は、水着＋サンダル＋薄手のニット帽＋大きめのタオル'}},
+    town:{top:['ヒートテック（タートル）','台湾のカーディガンかフリース','レンタルのダウンハーフコート'],bottom:['裏起毛タイツ','パンツ'],feet:['ウール靴下','MOZ スノーブーツ'],neck:'ファーのマフラー＋帽子＋ミトン'},
+    nature:{top:['ジオライン','フリース','インナーダウン','イナレム ジャケット'],bottom:['レギンス','パンツ','イナレム レインパンツ'],feet:['ウール靴下','モンベルの登山靴（防水）','チェーンスパイク'],neck:'帽子＋薄手ネックウォーマー＋ミトン'},
+    aurora:{top:['ヒートテック','ヒートテック','フリース','（寒ければ）インナーダウン','レンタルのダウンハーフコート'],bottom:['裏起毛タイツ','パンツ'],feet:['薄いウール靴下','発熱ソックス','MOZ＋つま先カイロ'],neck:'ファーのマフラー＋帽子＋ミトン＋カイロ'},
+    room:{top:['コットンの長袖パジャマ','（寒い夜だけ）フリース'],bottom:['パジャマの下'],feet:['発熱ソックスか厚手の靴下'],neck:'ホテルのホットタブは、水着＋サンダル＋薄手のニット帽＋大きめのタオル'}},
    asahi:{
-    town:{top:['肌着','フリース','ワークマンのジャケット'],bottom:['タイツ','キルトパンツ'],feet:['ウール靴下','防水の靴'],neck:'ニット帽＋ネックウォーマー＋手袋'},
-    nature:{top:['肌着','フリース','ワークマンのジャケット'],bottom:['キルトパンツ','防水パンツ'],feet:['ウール靴下','防水の靴','チェーンスパイク'],neck:'ニット帽＋ネックウォーマー＋手袋'},
-    aurora:{top:['肌着','肌着','フリース','ワークマンのジャケット'],bottom:['タイツ','キルトパンツ'],feet:['ウール靴下','防水の靴＋つま先カイロ'],neck:'ニット帽＋ネックウォーマー＋手袋＋カイロ'},
-    room:{top:['ルームウェアの上','（寒い夜だけ）羽織るもの'],bottom:['ルームウェアの下'],feet:['厚手の靴下'],neck:'ヴィラの温泉は、水着＋サンダル＋ニット帽＋大きめのタオル'}}
+    town:{top:['メリノの肌着','フリース','ワークマンのジャケット'],bottom:['メリノタイツ','キルトパンツ'],feet:['ウール靴下','登山靴'],neck:'ニット帽＋ネックウォーマー＋手袋'},
+    nature:{top:['メリノの肌着','フリース','ワークマンのジャケット'],bottom:['メリノタイツ','キルトパンツ','防水パンツ'],feet:['ウール靴下','登山靴','チェーンスパイク'],neck:'ニット帽＋ネックウォーマー＋手袋'},
+    aurora:{top:['メリノの肌着','フリース','ワークマンのジャケット'],bottom:['メリノタイツ','キルトパンツ'],feet:['ウール靴下','登山靴＋つま先カイロ'],neck:'ニット帽＋ネックウォーマー＋薄手メリノ手袋＋スキー用の手袋＋カイロ'},
+    room:{top:['ルームウェアの上','（寒い夜だけ）羽織るもの'],bottom:['ルームウェアの下'],feet:['厚手の靴下'],neck:'ホテルのホットタブは、水着＋サンダル＋ニット帽＋大きめのタオル'}}
   };
   function ord(k,arr){return '<div class="ord"><div class="k">'+k+'</div><ol>'+arr.map(function(x,i){return '<li class="'+(i===arr.length-1?'out':'')+'"><span class="no">'+(i+1)+'</span>'+x+'</li>';}).join('')+'</ol></div>';}
   var who='sayaka',scene='town';
@@ -624,35 +624,35 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   // need: 必須 / opt: あれば。def: 最初の状態 home|buy|skip|check
   var DATA={
    sayaka:{
-    home:['MOZ スノーブーツ（防水）','登山靴','イナレム レインスーツ上下（ブルー・耐水圧2万mm）','ユニクロ インナーダウン','ユニクロ フリース','ヒートテック×2','台湾で買ったニットカーディガン（生成り×赤）','ファーのマフラー','発熱ソックス（ネオプレン）','卑弥呼 レースアップブーツ','スープジャー・保温の水筒','ヘッドライト・モバイルバッテリー','酔い止め・サングラス・カイロ・水着'],
+    home:['MOZ スノーブーツ（防水）','コットンの長袖パジャマ（薄手・コンパクト）','モンベルの登山靴（ネイビー・防水）','イナレム レインスーツ上下（ブルー・耐水圧2万mm）','ユニクロ インナーダウン','ユニクロ フリース','ヒートテック×2','台湾で買ったニットカーディガン（生成り×赤）','ファーのマフラー','発熱ソックス（ネオプレン）','卑弥呼 レースアップブーツ','スープジャー・保温の水筒','ヘッドライト・モバイルバッテリー','酔い止め・サングラス・カイロ・水着'],
     items:[
      {id:'hat',nm:'耳当て付きの帽子（白・シャギー）',p:6000,need:1,def:'buy',why:'毎日かぶる。TRICOTÉなど。目安3千〜8千円'},
      {id:'glove',nm:'ミトン＋スマホ対応の薄手手袋',p:4000,need:1,def:'buy',why:'ミトンは現地で羊毛のものもあり'},
      {id:'geo',nm:'ジオライン 中厚手 上下',p:10000,need:1,def:'buy',why:'自然の日の肌着。汗をかいても冷えにくい'},
      {id:'spike',nm:'チェーンスパイク',p:3000,need:1,def:'buy',why:'凍った遊歩道・滝の階段'},
      {id:'wool',nm:'ウール厚手靴下 2足',p:3000,need:1,def:'buy',why:'歩く日の靴下'},
-     {id:'beanie',nm:'薄手のニット帽（サブ）',p:1500,need:0,def:'buy',why:'洞窟ツアーのヘルメットの下・フードの下'},
-     {id:'neo3',nm:'3mm ネオプレンソックス',p:2000,need:0,def:'skip',why:'オーロラ待ち・ヴィラの温泉への行き来'},
+     {id:'xalpha',nm:'エックスシェルター断熱α レディース防水ウォームアウター',p:4900,need:0,def:'skip',why:'買わないことにした。街歩きはレンタルのダウン、氷河の日はイナレム＋インナーダウンで足りる'},
+     {id:'comp',nm:'圧縮袋（コート用）',p:500,need:1,def:'buy',why:'レンタルのダウンをスーツケースに入れる用（行きはユニクロのダウンを着ていく）。手で丸めて空気を抜くタイプなら掃除機いらず。帰りも同じ袋で持って帰る'},
+      {id:'beanie',nm:'薄手のニット帽（サブ）',p:1500,need:0,def:'buy',why:'洞窟ツアーのヘルメットの下・フードの下'},
+     {id:'neo3',nm:'3mm ネオプレンソックス',p:2000,need:0,def:'skip',why:'オーロラ待ち・ホテルのホットタブへの行き来'},
      {id:'tights',nm:'裏起毛タイツ',p:2000,need:0,def:'buy',why:'街歩き・オーロラの下半身'},
      {id:'gaiter',nm:'薄手のネックウォーマー',p:1500,need:0,def:'skip',why:'自然の日。ファーのマフラーは濡れると重い'},
      {id:'turtle',nm:'タートルのヒートテック',p:1500,need:0,def:'skip',why:'首まで暖かい'}
     ],
-    coat:[{id:'snidel',nm:'SNIDEL ウエストマークミドルフレンチダウン',p:39600,sp:'ダック80%・すそふんわり・サイズ1'},{id:'fray',nm:'FRAY I.D 2wayファーフードロングダウン',p:56100,sp:'ダウン90%・700FP・撥水・フードのファーが外せる・サイズ1'},{id:'none',nm:'まだ決めない（合計に入れない）',p:0}]
+    coat:[{id:'snidel',nm:'SNIDEL ウエストマークミドルフレンチダウン',p:39600,sp:'ダック80%・すそふんわり・サイズ1'},{id:'snidel2',nm:'SNIDEL【限定】ミドルダウンコート（IVR）',p:38940,sp:'アイボリー・スタンドカラー・ふくらんだ袖＋リブの袖口・すそのドローコード・サイズ0か1'},{id:'fray',nm:'FRAY I.D 2wayファーフードロングダウン',p:56100,sp:'ダウン90%・700FP・撥水・フードのファーが外せる・サイズ1'},{id:'rent',nm:'ダウンハーフコート IVORY（レンタル・Mサイズ）',p:12015,sp:'レンタル代10,865円＋往復送料（目安2,300円）をあさひと半分ずつで1,150円（保証金3,000円は別）。1/9（土）午前に受け取り、1/17（日）に返送'},{id:'none',nm:'まだ決めない（合計に入れない）',p:0}]
    },
    asahi:{
-    home:[],
+    home:['モンベルの登山靴（防水）','モンベル メリノウール 中厚手の肌着','モンベルのフリース','スキー用の厚い手袋','モンベル 薄手メリノウール手袋','ネックウォーマー','モンベルのウール靴下'],
     items:[
      {id:'xjacket',nm:'エックスシェルター断熱α防水防寒ジャケット（白）',p:5800,need:1,def:'buy',done:1,why:'ワークマン。防水＋中わた入りで、上の外側はこれ1枚で完成'},
      {id:'quilt',nm:'高撥水キルトウォームストレートパンツ',p:2500,need:1,def:'buy',done:1,why:'ワークマン。暖かいけど撥水なので、濡れる日は上に防水パンツ'},
      {id:'racal',nm:'RACAL イヤーフラップニット ワッチキャップ',p:3500,need:1,def:'buy',done:1,why:'メルカリ（中古）。耳まで覆えるウールのニット帽'},
+     {id:'merinot',nm:'モンベル スーパーメリノウール EXP. タイツ',p:8800,need:1,def:'buy',done:1,why:'モンベル。いちばん暖かい厚さのウールタイツ。キルトパンツの下に'},
      {id:'rainp',nm:'上からはく防水パンツ',p:3000,need:1,def:'buy',why:'いちばん大事。滝のしぶき・みぞれの日'},
-     {id:'boots',nm:'足首まである防水の靴',p:8000,need:1,def:'check',why:'洞窟ツアーで必要なことが多い。なければ借りられるか確認'},
-     {id:'base',nm:'肌着（ヒートテックなど）2枚',p:2000,need:1,def:'check',why:'ジャケットの中'},
-     {id:'fleece',nm:'フリース',p:2000,need:1,def:'check',why:'ジャケットの中'},
-     {id:'glove',nm:'手袋',p:3000,need:1,def:'check',why:'毎日'},
-     {id:'gaiter',nm:'ネックウォーマー',p:1500,need:1,def:'check',why:'毎日'},
-     {id:'wool',nm:'ウール厚手靴下 2足',p:3000,need:0,def:'check',why:'オーロラ待ち・歩く日'},
-     {id:'spike',nm:'チェーンスパイク',p:3000,need:0,def:'check',why:'凍った遊歩道'},
+     {id:'spike',nm:'チェーンスパイク',p:3000,need:1,def:'buy',why:'持っていない。凍った遊歩道・滝の階段'},
+     {id:'tnf',nm:'ノースフェイスのダウン（レンタル）',p:0,need:0,def:'buy',why:'買わずに、さやかと同じレンタル業者で借りることにした。往復送料（目安2,300円）はさやかと半分ずつ。レンタル代は決まったら入れる'},
+     {id:'haramaki',nm:'ハラマキ',p:1500,need:0,def:'buy',why:'買う予定。ジャケットが短めなので、おなかと腰を冷やさない。オーロラ待ちに。目安1,000〜2,000円'},
+     {id:'pata',nm:'パタゴニアのフリース',p:0,need:0,def:'buy',why:'買う予定（値段はまだ）。モンベルのフリースがあるので、なくても大丈夫'},
      {id:'kay',nm:'Kayiyasu トレッキングパンツ',p:4580,need:0,def:'skip',why:'防水パンツを足すなら、なくても大丈夫'}
     ]
    }
@@ -693,7 +693,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
     kinarino:['キナリノモール（TRICOTÉ）','https://mall.kinarino.jp/item-155562'],koji:['好日山荘','https://www.kojitusanso.jp/'],
     muji:['無印良品','https://www.muji.com/jp/ja/store'],ice:['現地（手編み協会など）',''],rent:['ツアー会社でレンタル',''],merc:['メルカリ',''],
     snidel:['SNIDEL公式','https://snidel.com/'],fray:['FRAY I.D公式','https://fray-id.com/'],mall:['&mall','https://mitsui-shopping-park.com/ec/']};
-  var SHOPOF={hat:['kinarino','zozo','rak'],glove:['uni','work','ice'],geo:['mont'],spike:['mont','koji','amz'],wool:['mont','work'],beanie:['uni','work'],
+  var SHOPOF={comp:['muji','amz'],hat:['kinarino','zozo','rak'],glove:['uni','work','ice'],geo:['mont'],spike:['mont','koji','amz'],wool:['mont','work'],beanie:['uni','work'],
     neo3:['amz','rak'],tights:['uni','muji'],gaiter:['work','uni','mont'],turtle:['uni'],
     xjacket:['work'],quilt:['work'],racal:['merc'],rainp:['work'],boots:['mont','work','rent'],base:['uni','work','mont'],fleece:['uni','work'],kay:['amz'],
     snidel:['snidel','zozo'],fray:['fray','mall']};
@@ -709,7 +709,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
       if(st==='buy'){all+=it.p;if(it.need)need+=it.p;
         if(g(w,it.id,'done',!!it.done)){var a=g(w,it.id,'paid','');spent+=a!==''?+a:it.p;}}
     });
-    if(d.coat){var c=g(w,'coat','pick','none');var cp=d.coat.filter(function(x){return x.id===c;})[0];
+    if(d.coat){var c=g(w,'coat','pick',w==='sayaka'?'rent':'none');var cp=d.coat.filter(function(x){return x.id===c;})[0];
       need+=cp.p;all+=cp.p;
       if(c!=='none'&&g(w,'coat','done',false)){var a=g(w,'coat','paid','');spent+=a!==''?+a:cp.p;}}
     return {need:need,all:all,spent:spent,checkN:checkN};
@@ -722,9 +722,9 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
       '<div><div class="k">もう使ったお金</div><div class="v">'+yen(r.spent)+'</div>'+(r.checkN?'<small>確認中 '+r.checkN+'つ</small>':'')+'</div>';
     var tb=document.getElementById('shop-tot');tb.innerHTML='<div class="tot-in"><div class="tc1"><span class="l">最低限買うと</span><b>'+yen(r.need)+'</b></div><div class="tc2"><span class="l">全部買うと</span><b>'+yen(r.all)+'</b></div></div>';tb.classList.remove('pop');void tb.offsetWidth;tb.classList.add('pop');
     var cp=document.getElementById('coat-pick');
-    if(d.coat){var c=g(who,'coat','pick','none');
+    if(d.coat){var c=g(who,'coat','pick',who==='sayaka'?'rent':'none');
       cp.hidden=false;
-      cp.innerHTML='<b>ダウンコート（必須）を選ぶ<small class="csp">定価（セール待ち）<br>見た目はほぼ同じ、差は暖かさと撥水</small></b>'+d.coat.map(function(x){return '<label><input type="radio" name="coat" value="'+x.id+'"'+(x.id===c?' checked':'')+'> '+(x.id!=='none'?ico('coat'):'')+'<span>'+x.nm+(x.p?'　'+yen(x.p):'')+(x.sp?'<small class="csp">'+x.sp+'</small>':'')+(x.id!=='none'?shopRow(x.id):'')+'</span></label>';}).join('')+
+      cp.innerHTML='<b>ダウンコート（必須）<small class="csp">レンタルに決定。買う場合の候補も残しておく</small></b>'+d.coat.map(function(x){return '<label><input type="radio" name="coat" value="'+x.id+'"'+(x.id===c?' checked':'')+'> '+(x.id!=='none'?ico('coat'):'')+'<span>'+x.nm+(x.p?'　'+yen(x.p):'')+(x.sp?'<small class="csp">'+x.sp+'</small>':'')+(x.id!=='none'?shopRow(x.id):'')+'</span></label>';}).join('')+
         (c!=='none'?'<div class="bought"><label><input type="checkbox" data-coat-done'+(g(who,'coat','done',false)?' checked':'')+'> 買った</label> 実際の値段 <input type="number" inputmode="numeric" data-coat-paid value="'+g(who,'coat','paid','')+'" placeholder="'+d.coat.filter(function(x){return x.id===c;})[0].p+'"> 円</div>':'');
     } else {cp.hidden=true;cp.innerHTML='';}
     var html='',groups=[[1,'必須','ないと困るもの'],[0,'あれば','なくても旅はできる']];
@@ -732,7 +732,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
       html+='<div class="grp">'+gr[1]+'<small>'+gr[2]+'</small></div>';
       d.items.filter(function(it){return it.need===gr[0];}).forEach(function(it){
         var st=g(who,it.id,'st',it.def),off=(st==='home'||st==='skip');
-        html+='<div class="it'+(off?' off':'')+'" data-id="'+it.id+'"><div class="top">'+ico(it.id)+'<div class="nm">'+it.nm+'</div><div class="pr">約'+yen(it.p)+'</div></div><div class="why">'+it.why+'</div>'+shopRow(it.id,!!it.done)+
+        html+='<div class="it'+(off?' off':'')+'" data-id="'+it.id+'"><div class="top">'+ico(it.id)+'<div class="nm">'+it.nm+'</div><div class="pr">'+(it.p?'約'+yen(it.p):'値段未定')+'</div></div><div class="why">'+it.why+'</div>'+shopRow(it.id,!!it.done)+
           '<div class="st">'+[['home','家にある'],['buy','買う'],['skip','いらない']].concat(who==='asahi'?[['check','確認中']]:[]).map(function(b){return '<button type="button" data-v="'+b[0]+'" aria-pressed="'+(st===b[0])+'">'+b[1]+'</button>';}).join('')+'</div>'+
           (st==='buy'?'<div class="bought"><label><input type="checkbox" data-done'+(g(who,it.id,'done',!!it.done)?' checked':'')+'> 買った</label> <span class="pl">実際の値段</span> <input type="number" inputmode="numeric" data-paid value="'+g(who,it.id,'paid','')+'" placeholder="'+it.p+'"> <span class="pl">円</span></div>':'')+
           '</div>';
@@ -744,9 +744,9 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   }
   function hero(){
     var r=calc(who),d=DATA[who];
-    var SN={hat:'帽子',glove:'手袋',geo:'ジオライン',spike:'スパイク',wool:'靴下',beanie:'薄手の帽子',tights:'タイツ',neo3:'ネオプレン靴下',knit:'ニット',cardi:'カーディガン',gaiter:'ネックウォーマー',turtle:'タートル',rainp:'防水パンツ',boots:'防水の靴',base:'肌着',fleece:'フリース',kay:'トレッキングパンツ'};
+    var SN={hat:'帽子',glove:'手袋',geo:'ジオライン',spike:'スパイク',wool:'靴下',beanie:'薄手の帽子',tights:'タイツ',neo3:'ネオプレン靴下',knit:'ニット',cardi:'カーディガン',gaiter:'ネックウォーマー',turtle:'タートル',rainp:'防水パンツ',boots:'防水の靴',base:'肌着',fleece:'フリース',kay:'トレッキングパンツ',xalpha:'断熱αアウター',merinot:'メリノタイツ',pata:'パタゴニア',haramaki:'ハラマキ',comp:'圧縮袋',tnf:'TNFダウン（レンタル）'};
     function sh(n,id){return SN[id]||n.split('（')[0];}
-    var noCoat=!!(d.coat&&g(who,'coat','pick','none')==='none');
+    var noCoat=!!(d.coat&&g(who,'coat','pick',who==='sayaka'?'rent':'none')==='none');
     var buys=d.items.filter(function(it){return g(who,it.id,'st',it.def)==='buy'&&!g(who,it.id,'done',!!it.done);});
     var checks=d.items.filter(function(it){return g(who,it.id,'st',it.def)==='check';});
     var left=r.need-r.spent;
@@ -802,6 +802,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   }
   bs.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.person);});});
   var saved='sayaka'; try{saved=localStorage.getItem('iceland-person')||'sayaka';}catch(e){}
+  if(location.hash==='#asahi'||location.hash==='#sayaka')saved=location.hash.slice(1);
   pick(saved);
   var bar=document.querySelector('.pbar');
   function sc(){bar.classList.toggle('scrolled',window.scrollY>160);}
